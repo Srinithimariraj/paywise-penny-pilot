@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Landmark } from "lucide-react";
-import { Placeholder } from "@/components/paywise/Placeholder";
+import { AccountDetails } from "@/components/paywise/AccountDetails";
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [
@@ -11,5 +10,5 @@ export const Route = createFileRoute("/account")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: () => <Placeholder title="Account Details" description="Full details of your demo savings account." icon={Landmark} />,
+  component: () => <AccountDetails title="Account Details" />,
 });

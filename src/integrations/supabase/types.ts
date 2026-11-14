@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      demo_login_challenges: {
+        Row: {
+          attempts: number
+          code_hash: string
+          consumed: boolean
+          created_at: string
+          expires_at: string
+          full_name: string
+          id: string
+          phone: string
+          secret_hash: string
+        }
+        Insert: {
+          attempts?: number
+          code_hash: string
+          consumed?: boolean
+          created_at?: string
+          expires_at: string
+          full_name: string
+          id: string
+          phone: string
+          secret_hash: string
+        }
+        Update: {
+          attempts?: number
+          code_hash?: string
+          consumed?: boolean
+          created_at?: string
+          expires_at?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          secret_hash?: string
+        }
+        Relationships: []
+      }
       demo_payments: {
         Row: {
           amount_paise: number
@@ -64,11 +100,113 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          balance: number
+          full_name: string
+          id: string
+          phone: string
+          pin_hash: string | null
+        }
+        Insert: {
+          balance?: number
+          full_name: string
+          id: string
+          phone: string
+          pin_hash?: string | null
+        }
+        Update: {
+          balance?: number
+          full_name?: string
+          id?: string
+          phone?: string
+          pin_hash?: string | null
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount: number
+          completed_at: string | null
+          created_at: string
+          id: string
+          note: string
+          otp_code: string | null
+          receiver_address: string
+          receiver_id: string | null
+          receiver_name: string
+          sender_id: string
+          sender_name: string
+          status: Database["public"]["Enums"]["payment_status"]
+        }
+        Insert: {
+          amount: number
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          note?: string
+          otp_code?: string | null
+          receiver_address?: string
+          receiver_id?: string | null
+          receiver_name?: string
+          sender_id: string
+          sender_name?: string
+          status?: Database["public"]["Enums"]["payment_status"]
+        }
+        Update: {
+          amount?: number
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          note?: string
+          otp_code?: string | null
+          receiver_address?: string
+          receiver_id?: string | null
+          receiver_name?: string
+          sender_id?: string
+          sender_name?: string
+          status?: Database["public"]["Enums"]["payment_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transactions_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      consume_demo_challenge: {
+        Args: {
+          capability_hash: string
+          challenge_id: string
+          otp_hash: string
+        }
+        Returns: Json
+      }
+      issue_demo_challenge: {
+        Args: {
+          capability_hash: string
+          challenge_id: string
+          demo_name: string
+          demo_phone: string
+          otp_hash: string
+        }
+        Returns: undefined
+      }
       pay_demo_wallet: {
         Args: {
           paise: number
@@ -80,9 +218,19 @@ export type Database = {
         Returns: Json
       }
       read_demo_wallet: { Args: { wallet_token: string }; Returns: Json }
+      transfer_demo: {
+        Args: {
+          amount_paise: number
+          payment_note: string
+          recipient_address: string
+          requested_name: string
+          transaction_id: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
-      [_ in never]: never
+      payment_status: "pending" | "completed" | "declined" | "expired"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -209,6 +357,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      payment_status: ["pending", "completed", "declined", "expired"],
+    },
   },
 } as const

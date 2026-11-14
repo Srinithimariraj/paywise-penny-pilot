@@ -5,6 +5,7 @@ import { AppShell } from "@/components/paywise/AppShell";
 import { TransactionRow } from "@/components/paywise/TransactionRow";
 import { formatINR } from "@/lib/demo-data";
 import { useDemoWallet } from "@/components/paywise/DemoWallet";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,7 +29,7 @@ const actions = [
 
 function Dashboard() {
   const [show, setShow] = useState(true);
-  const { balance, transactions } = useDemoWallet();
+  const { balance, transactions, profile, loading, error, refresh } = useDemoWallet();
   return (
     <AppShell>
       <header className="flex items-center justify-between">
@@ -36,13 +37,11 @@ function Dashboard() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-card text-primary-foreground shadow-elevated"><ShieldCheck className="h-5 w-5" /></div>
           <div>
             <p className="text-sm font-extrabold tracking-wide text-navy">PAYWISE <span className="text-primary">AI</span></p>
-            <p className="text-xs text-muted-foreground">Hello, Welcome Back!</p>
+            <p className="text-xs text-muted-foreground">Hello, {profile?.full_name ?? "Welcome Back"}!</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button aria-label="Notifications" className="relative flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-navy">
-            <Bell className="h-5 w-5" /><span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-primary" />
-          </button>
+          <Button asChild variant="outline" size="icon" aria-label="Transactions"><Link to="/history"><Bell className="h-5 w-5" /></Link></Button>
           <Link to="/profile" aria-label="Profile" className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground"><User className="h-5 w-5" /></Link>
         </div>
       </header>
@@ -55,12 +54,14 @@ function Dashboard() {
           </button>
         </div>
         <p className="mt-5 text-sm opacity-80">Available balance</p>
-        <p className="mt-1 text-4xl font-bold tracking-tight">{show ? formatINR(balance) : "₹ ••••••"}</p>
+        <p className="mt-1 text-4xl font-bold tracking-tight">{loading && !profile ? "Loading…" : show ? formatINR(balance) : "₹ ••••••"}</p>
         <div className="mt-6 flex items-center justify-between">
-          <p className="text-xs opacity-70">Savings A/c •••• 4821</p>
+          <p className="text-xs opacity-70">Demo account {profile?.phone}</p>
           <Link to="/account" className="inline-flex items-center gap-1 rounded-full bg-primary-foreground px-4 py-2 text-xs font-semibold text-navy">View Details <ChevronRight className="h-3 w-3" /></Link>
         </div>
       </section>
+
+      {error && <div className="mt-4"><p role="alert" className="text-sm text-destructive">{error}</p><Button variant="outline" onClick={()=>void refresh()}>Retry</Button></div>}
 
       <section className="mt-7">
         <h2 className="text-base font-bold text-navy">Quick Actions</h2>
@@ -91,7 +92,8 @@ function Dashboard() {
         <ul className="mt-2 divide-y divide-border">
           {transactions.slice(0, 5).map((tx) => <TransactionRow key={tx.id} tx={tx} />)}
         </ul>
-        <p className="mt-3 text-center text-[10px] font-medium tracking-widest text-muted-foreground">DEMO DATA</p>
+        {!loading && transactions.length===0 && <p className="mt-4 text-sm text-muted-foreground">No transactions yet.</p>}
+        <p className="mt-3 text-center text-[10px] font-medium text-muted-foreground">SIMULATED PAYMENTS</p>
       </section>
     </AppShell>
   );

@@ -31,5 +31,7 @@ use the editor.
 
 ## Application architecture
 - Decode QR images and camera frames with jsQR; parse UPI as data only, never open payment links.
-- Store isolated demo wallets in Cloud using high-entropy browser-held capabilities and hashed identifiers; atomic database operations keep receipts and balances consistent without adding account signup.
+- Store account balances in authenticated profiles and transactions with owner/participant RLS; atomic database transfers keep balances and receipts consistent.
 - Keep scanned recipient state in the shared demo-wallet provider; the un-nested confirmation route cannot start without a scanned recipient.
+- Demo-only phone challenges use hashed, expiring, single-use codes and request-bound secrets; server-verified challenges mint managed auth sessions for fictional identities only.
+- Never grant browser reads of PIN hashes or OTP columns, or direct updates of balances and transaction state; reserve mutations for validated database functions.

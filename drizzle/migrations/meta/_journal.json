@@ -8,6 +8,20 @@
       "when": 1794674935173,
       "tag": "0000_demo_scan_pay",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794675668765,
+      "tag": "0001_private_demo_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794675914354,
+      "tag": "0002_restrict_sensitive_account_columns",
+      "breakpoints": true
     }
   ]
 }

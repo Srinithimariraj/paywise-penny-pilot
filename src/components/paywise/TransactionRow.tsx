@@ -2,7 +2,7 @@ import { UtensilsCrossed, ArrowDownLeft, ShoppingBag, Zap, TrainFront } from "lu
 import { formatINR, type Transaction } from "@/lib/demo-data";
 
 const icons = { food: UtensilsCrossed, transfer: ArrowDownLeft, shopping: ShoppingBag, bill: Zap, travel: TrainFront };
-const statusCls = { Success: "bg-success/10 text-success", Pending: "bg-warning/15 text-warning", Failed: "bg-destructive/10 text-destructive" };
+const statusCls = { completed: "bg-success/10 text-success", pending: "bg-warning/15 text-warning", declined: "bg-destructive/10 text-destructive", expired: "bg-muted text-muted-foreground" };
 
 export function TransactionRow({ tx }: { tx: Transaction }) {
   const Icon = icons[tx.kind];

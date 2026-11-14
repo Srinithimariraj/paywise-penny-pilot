@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { User } from "lucide-react";
-import { Placeholder } from "@/components/paywise/Placeholder";
+import { AccountDetails } from "@/components/paywise/AccountDetails";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({ meta: [
@@ -11,5 +10,5 @@ export const Route = createFileRoute("/profile")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: () => <Placeholder title="Profile" description="Manage your account, security and preferences." icon={User} />,
+  component: () => <AccountDetails editable />,
 });
