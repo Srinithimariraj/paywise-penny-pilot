@@ -12,6 +12,7 @@ export function TransactionRow({ tx }: { tx: Transaction }) {
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-navy">{tx.name}</p>
         <p className="text-xs text-muted-foreground">{tx.date}</p>
+        {tx.id.startsWith("DEMO-") && <p className="mt-1 break-all text-[10px] text-muted-foreground">{tx.id}</p>}
       </div>
       <div className="text-right">
         <p className={`font-semibold ${tx.incoming ? "text-success" : "text-navy"}`}>{tx.incoming ? "+" : "−"}{formatINR(tx.amount)}</p>

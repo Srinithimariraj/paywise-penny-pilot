@@ -8,6 +8,8 @@ export const Route = createFileRoute("/profile")({
     { name: "description", content: "Manage your account, security and preferences." },
     { property: "og:title", content: "Profile — PAYWISE AI" },
     { property: "og:description", content: "Manage your account, security and preferences." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: () => <Placeholder title="Profile" description="Manage your account, security and preferences." icon={User} />,
 });

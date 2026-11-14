@@ -8,6 +8,8 @@ export const Route = createFileRoute("/insights")({
     { name: "description", content: "AI-powered breakdowns of where your money goes." },
     { property: "og:title", content: "Insights — PAYWISE AI" },
     { property: "og:description", content: "AI-powered breakdowns of where your money goes." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: () => <Placeholder title="Insights" description="AI-powered breakdowns of where your money goes." icon={PieChart} />,
 });

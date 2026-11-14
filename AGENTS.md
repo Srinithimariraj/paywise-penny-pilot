@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Decode QR images and camera frames with jsQR; parse UPI as data only, never open payment links.
+- Store isolated demo wallets in Cloud using high-entropy browser-held capabilities and hashed identifiers; atomic database operations keep receipts and balances consistent without adding account signup.
+- Keep scanned recipient state in the shared demo-wallet provider; the un-nested confirmation route cannot start without a scanned recipient.

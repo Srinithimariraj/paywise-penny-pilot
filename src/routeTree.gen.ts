@@ -18,6 +18,7 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ScanPayRouteImport } from './routes/scan-pay'
 import { Route as SendRouteImport } from './routes/send'
+import { Route as ScanPayConfirmRouteImport } from './routes/scan-pay_.confirm'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const SendRoute = SendRouteImport.update({
   path: '/send',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScanPayConfirmRoute = ScanPayConfirmRouteImport.update({
+  id: '/scan-pay_/confirm',
+  path: '/scan-pay/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/scan-pay': typeof ScanPayRoute
   '/send': typeof SendRoute
+  '/scan-pay/confirm': typeof ScanPayConfirmRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/scan-pay': typeof ScanPayRoute
   '/send': typeof SendRoute
+  '/scan-pay/confirm': typeof ScanPayConfirmRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/scan-pay': typeof ScanPayRoute
   '/send': typeof SendRoute
+  '/scan-pay_/confirm': typeof ScanPayConfirmRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/scan-pay'
     | '/send'
+    | '/scan-pay/confirm'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/scan-pay'
     | '/send'
+    | '/scan-pay/confirm'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/scan-pay'
     | '/send'
+    | '/scan-pay_/confirm'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ScanPayRoute: typeof ScanPayRoute
   SendRoute: typeof SendRoute
+  ScanPayConfirmRoute: typeof ScanPayConfirmRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SendRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scan-pay_/confirm': {
+      id: '/scan-pay_/confirm'
+      path: '/scan-pay/confirm'
+      fullPath: '/scan-pay/confirm'
+      preLoaderRoute: typeof ScanPayConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ScanPayRoute: ScanPayRoute,
   SendRoute: SendRoute,
+  ScanPayConfirmRoute: ScanPayConfirmRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

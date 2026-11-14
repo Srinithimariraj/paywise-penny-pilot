@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Bell, Eye, EyeOff, ScanLine, Send, Wallet, History, Sparkles, ShieldCheck, ChevronRight, User } from "lucide-react";
 import { AppShell } from "@/components/paywise/AppShell";
 import { TransactionRow } from "@/components/paywise/TransactionRow";
-import { DEMO_BALANCE, demoTransactions, formatINR } from "@/lib/demo-data";
+import { formatINR } from "@/lib/demo-data";
+import { useDemoWallet } from "@/components/paywise/DemoWallet";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Your PAYWISE AI dashboard: balance, quick payments, AI money assistant and recent transactions." },
       { property: "og:title", content: "PAYWISE AI — Smart Payments. Safer Decisions." },
       { property: "og:description", content: "Smart payments and an AI money assistant for safer decisions." },
+      { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,
@@ -26,6 +28,7 @@ const actions = [
 
 function Dashboard() {
   const [show, setShow] = useState(true);
+  const { balance, transactions } = useDemoWallet();
   return (
     <AppShell>
       <header className="flex items-center justify-between">
@@ -52,7 +55,7 @@ function Dashboard() {
           </button>
         </div>
         <p className="mt-5 text-sm opacity-80">Available balance</p>
-        <p className="mt-1 text-4xl font-bold tracking-tight">{show ? formatINR(DEMO_BALANCE) : "₹ ••••••"}</p>
+        <p className="mt-1 text-4xl font-bold tracking-tight">{show ? formatINR(balance) : "₹ ••••••"}</p>
         <div className="mt-6 flex items-center justify-between">
           <p className="text-xs opacity-70">Savings A/c •••• 4821</p>
           <Link to="/account" className="inline-flex items-center gap-1 rounded-full bg-primary-foreground px-4 py-2 text-xs font-semibold text-navy">View Details <ChevronRight className="h-3 w-3" /></Link>
@@ -86,7 +89,7 @@ function Dashboard() {
           <Link to="/history" className="text-xs font-semibold text-primary">See all</Link>
         </div>
         <ul className="mt-2 divide-y divide-border">
-          {demoTransactions.map((tx) => <TransactionRow key={tx.id} tx={tx} />)}
+          {transactions.slice(0, 5).map((tx) => <TransactionRow key={tx.id} tx={tx} />)}
         </ul>
         <p className="mt-3 text-center text-[10px] font-medium tracking-widest text-muted-foreground">DEMO DATA</p>
       </section>
