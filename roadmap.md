@@ -11,8 +11,14 @@
 - [x] Verify two-account transfers, login, persistence, and privacy rules
 
 # Safe Send Money
+- [ ] Prior safe-send rebuild remains deferred; not part of the spending-assistant request
 - [ ] Registered recipient validation and masked confirmation
 - [ ] Verified demo PIN and pending payment OTP
 - [ ] Receiver realtime acceptance/decline and atomic settlement
 - [ ] Five-minute expiry, live countdown, and shared success states
 - [ ] Test two-account flow, privacy, and payment rules
+
+# Spending assistant and first-time recipients
+- [x] Connect session-only Ask AI to authenticated transaction data with streaming answers
+- [x] Warn before paying recipients without an earlier completed outgoing payment
+- [x] Test spending calculations, recipient rules, and authenticated browser flows

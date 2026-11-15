@@ -35,3 +35,6 @@ use the editor.
 - Keep scanned recipient state in the shared demo-wallet provider; the un-nested confirmation route cannot start without a scanned recipient.
 - Demo-only phone challenges use hashed, expiring, single-use codes and request-bound secrets; server-verified challenges mint managed auth sessions for fictional identities only.
 - Never grant browser reads of PIN hashes or OTP columns, or direct updates of balances and transaction state; reserve mutations for validated database functions.
+- Spending answers use authenticated RLS-scoped transaction reads, server-computed calendar totals in Asia/Kolkata, and gateway streaming; this prevents incoming or unsettled payments being counted as spending.
+- Ask AI uses a single session-only UIMessage conversation and AI Elements primitives; complete prior turns are sent on each request and account changes clear the conversation.
+- First-payment checks query completed outgoing recipient addresses through an authenticated server function before shared payment confirmation; failures block continuation rather than silently skip the warning.
