@@ -154,3 +154,35 @@
 @utility bg-gradient-card { background-image: var(--gradient-card); }
 @utility shadow-card { box-shadow: var(--shadow-card); }
 @utility shadow-elevated { box-shadow: var(--shadow-elevated); }
+
+/* Insights-only theme: leaves the existing pages unchanged. */
+@theme inline {
+  --color-insight-food: var(--insight-food);
+  --color-insight-grocery: var(--insight-grocery);
+  --color-insight-transport: var(--insight-transport);
+  --color-insight-bills: var(--insight-bills);
+  --color-insight-shopping: var(--insight-shopping);
+  --color-insight-entertainment: var(--insight-entertainment);
+  --color-insight-health: var(--insight-health);
+  --color-insight-other: var(--insight-other);
+}
+:root {
+  --insight-food: oklch(0.421 0.18 299);
+  --insight-grocery: oklch(0.64 0.12 165);
+  --insight-transport: oklch(0.66 0.13 240);
+  --insight-bills: oklch(0.77 0.15 80);
+  --insight-shopping: oklch(0.64 0.16 350);
+  --insight-entertainment: oklch(0.66 0.14 300);
+  --insight-health: oklch(0.7 0.13 135);
+  --insight-other: oklch(0.69 0.025 270);
+}
+.insights-page {
+  --primary: oklch(0.421 0.18 299);
+  --accent: oklch(0.943 0.023 295);
+  --accent-foreground: var(--primary);
+  --ring: var(--primary);
+}
+.insights-panel { border-radius: 16px; background: var(--card); box-shadow: var(--shadow-card); border: 1px solid var(--border); }
+.insights-month { animation: insights-enter 240ms ease-out; }
+@keyframes insights-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .insights-month { animation: none; } }

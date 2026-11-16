@@ -1,3 +1,8 @@
+# Insights
+- [x] Replace placeholder with sample-data monthly summaries, categories, merchants, and charts
+- [x] Add rule-based insights, detail actions, loading and empty states
+- [x] Test calculations and signed-in desktop/mobile interactions
+
 # Scan & Pay
 - [x] Camera and image QR decoding with lifecycle and errors
 - [x] Validate UPI recipient and explicit confirmation with simulated PIN
