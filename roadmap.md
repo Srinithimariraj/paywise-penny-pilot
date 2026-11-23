@@ -1,3 +1,11 @@
+# Monthly category budgets
+- [x] Add editable monthly category budgets with spending comparisons
+- [x] Test budget calculations, monthly isolation and saved edits
+
+# Transaction display follow-up
+- [x] Review uploaded transaction details (five declined receipts)
+- [ ] Demo transfer follow-up — waiting for retry-versus-label choice; preserve declined receipts until answered
+
 # Insights
 - [x] Replace placeholder with sample-data monthly summaries, categories, merchants, and charts
 - [x] Add rule-based insights, detail actions, loading and empty states

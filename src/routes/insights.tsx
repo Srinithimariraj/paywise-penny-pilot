@@ -34,6 +34,7 @@ import {
   Tooltip,
 } from "recharts";
 import { AppShell } from "@/components/paywise/AppShell";
+import { MonthlyBudgets } from "@/components/paywise/MonthlyBudgets";
 import { Button } from "@/components/ui/button";
 import {
   categories,
@@ -72,13 +73,13 @@ export const Route = createFileRoute("/insights")({
       {
         name: "description",
         content:
-          "Explore monthly sample spending, category breakdowns, top merchants and payment insights.",
+          "Explore monthly sample spending, category budgets, top merchants and payment insights.",
       },
       { property: "og:title", content: "Monthly Spending Insights — PAYWISE AI" },
       {
         property: "og:description",
         content:
-          "Explore monthly sample spending, category breakdowns, top merchants and payment insights.",
+          "Explore monthly sample spending, category budgets, top merchants and payment insights.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -267,6 +268,7 @@ function InsightsPage() {
                 </div>
               </div>
             </section>
+            <MonthlyBudgets monthKey={key} monthLabel={monthLabel} breakdown={data.breakdown} />
             {data.current.length === 0 ? (
               <section className="py-16 text-center">
                 <Wallet className="mx-auto h-10 w-10 text-primary" />

@@ -39,3 +39,4 @@ use the editor.
 - Ask AI uses a single session-only UIMessage conversation and AI Elements primitives; complete prior turns are sent on each request and account changes clear the conversation.
 - First-payment checks query completed outgoing recipient addresses through an authenticated server function before shared payment confirmation; failures block continuation rather than silently skip the warning.
 - Insights uses an isolated, labeled sample ledger and pure monthly aggregation module; sample activity must never enter account balances, history, or assistant answers.
+- Sample Insights budgets use account-and-month-keyed browser storage and a pure comparison module; keep them isolated from payments and allow zero and unset budgets as distinct states.
