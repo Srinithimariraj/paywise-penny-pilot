@@ -4,7 +4,8 @@
 
 # Transaction display follow-up
 - [x] Review uploaded transaction details (five declined receipts)
-- [ ] Demo transfer follow-up — waiting for retry-versus-label choice; preserve declined receipts until answered
+- [x] Label transactions as Demo transfer; preserve amounts, references and declined outcomes (display-only default after skipped choice)
+- [ ] Retry declined demo payments only after explicit go-ahead; no transfers authorized by the skipped choice
 
 # Insights
 - [x] Replace placeholder with sample-data monthly summaries, categories, merchants, and charts

@@ -11,6 +11,7 @@ export function TransactionRow({ tx }: { tx: Transaction }) {
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground"><Icon className="h-5 w-5" /></div>
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-navy">{tx.name}</p>
+        {tx.kind === "transfer" && <p className="text-xs font-medium text-primary">Demo transfer</p>}
         <p className="text-xs text-muted-foreground">{tx.date}</p>
         {tx.id.startsWith("DEMO-") && <p className="mt-1 break-all text-[10px] text-muted-foreground">{tx.id}</p>}
       </div>
